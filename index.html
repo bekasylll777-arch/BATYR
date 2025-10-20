@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Қабанбай батыр</title>
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background-color: #eaf2ff;
+    transition: background 1s;
+}
+button {
+    margin: 6px;
+    padding: 10px 18px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+button:hover {
+    background: #1e40af;
+    transform: scale(1.05);
+}
+#info {
+    margin-top: 15px;
+    font-size: 17px;
+    min-height: 60px;
+}
+#photo {
+    width: 300px;
+    margin-top: 15px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    transition: 0.5s;
+}
+h2 {
+    color: #1e3a8a;
+}
+ul.facts { text-align:left; display:inline-block; margin:0; padding-left:18px; }
+small.cite { display:block; margin-top:8px; font-size:12px; color:#555; }
+</style>
+</head>
+<body>
+
+<h2>Қаракерей Қабанбай батыр</h2>
+<p><b>XVIII ғасырдағы дала батыры — қазақ халықының даңқына қошемет</b></p>
+
+<!-- Бастапқы батырмалар -->
+<button onclick="bio()">Кім?</button>
+<button onclick="facts()">Фактілер</button>
+<button onclick="quote()">Сөз</button>
+<button onclick="history()">Тарихы</button>
+<button onclick="quiz()">Тест</button>
+<button onclick="color()">Фон</button>
+<button onclick="toggleSlide()">Фото ауыстыру</button>
+
+<!-- ✅ WhatsApp батырмасы қосылды -->
+<a href="https://wa.me/77763208928" target="_blank" style="text-decoration: none;">
+    <button>WhatsApp-қа жазу</button>
+</a>
+
+<div id="info"></div>
+<img id="photo" src="https://frankfurt.apollo.olxcdn.com/v1/files/yn77qz7ywdpv-KZ/image;s=600x0;q=50" alt="Қабанбай батыр">
+
+<small class="cite">Назар аударың: негізгі тарихи мәліметтер — Вики/институт мақалалары мен зерттеулер негізінде берілген. (Көзі: Вики, Институт тарихы, Nur.kz, VisitEast, e-history).</small>
+
+<script>
+const info = document.getElementById("info");
+const photo = document.getElementById("photo");
+
+function bio() {
+    info.innerHTML =
+        "<b>Қаракерей Қабанбай батыр (Ерасыл)</b> — XVIII ғасырдағы даңқты қазақ батырларының бірі, Абылай хан дәуірінің беделді полководецтерінің қатарына жатады. Ол көптеген шайқастарда ерекшеленіп, қазақ жерін қорғауда маңызды рөл атқарды.";
+}
+
+function facts() {
+    const f = [
+        "Туған жылы шамамен 1692 жыл (сәйкес деректерде әртүрлі көрсетіледі).",
+        "Өмірінің басты күресі — джунгарлармен соғыста қазақ жерін қорғау.",
+        "Абылай ханның сенімді батыры, үш жүздің шеруінде беделді командир болған.",
+        "Айрықша физикалық күші мен ерлігімен елге танымал болған."
+    ];
+    info.innerHTML = "<ul class='facts'>" + f.map(x => "<li>" + x + "</li>").join("") + "</ul>";
+}
+
+function quote() {
+    const q = [
+        "Ердің еңсесі—елдің еңсесі.",
+        "Ұлы істер — ұлттың жарқын болашағы.",
+        "Батырлық — тек тынышты қорғау үшін."
+    ];
+    info.innerHTML = "<i>" + q[Math.floor(Math.random() * q.length)] + "</i>";
+}
+
+function history() {
+    info.innerHTML =
+        "Қабанбай батыр (Ерасыл) қазақ-қыпшақ дәстүріндегі көрнекті қолбасшы және батыр болды. Ол Абылай хан дәуірінде жорықтар мен қорғаныстарда ерекше роль атқарып, бірқатар шешуші шайқастарда қатысқан деп айтылады. Қабанбай батыр қазақ қоғамында ұлттық тәуелсіздік пен жерін қорғаудың символына айналды.";
+}
+
+function color() {
+    let newColor = "#" + Math.floor(Math.random() * 16777215).toString(16);
+    document.body.style.backgroundColor = newColor;
+}
+
+function quiz() {
+    let s = 0;
+    let q1 = prompt("1) Қабанбай батыр қай ғасырда өмір сүрген?\nа) XVI\nб) XVII–XVIII\nв) XIX");
+    if (q1 === "б" || q1 === "XVII–XVIII" || q1.toLowerCase().includes("xvii")) s++;
+
+    let q2 = prompt("2) Қабанбай батыр кімнің дәуірінде беделге ие болды?\nа) Абылай хан\nб) Шыңғыс хан\nв) Әбілқайыр хан");
+    if (q2 === "а" || q2.toLowerCase().includes("абылай")) s++;
+
+    let q3 = prompt("3) Қабанбай батыр көбіне кімдермен күресті?\nа) Ресей\nб) Джунгарлар\nв) Англия");
+    if (q3 === "б" || q3.toLowerCase().includes("джунгар")) s++;
+
+    alert("Нәтижең: " + s + "/3 балл 🎯");
+}
+
+let photos = [
+    "https://avatars.dzeninfra.ru/get-zen_brief/6219753/pub_6220a7bc0728400008f897f1_6220a9d54edb4f71ac50f316/scale_1200",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/%D0%9A%D0%B0%D0%B1%D0%B0%D0%BD%D0%B1%D0%B0%D0%B9_%D0%B1%D0%B0%D1%82%D1%8B%D1%80_6.jpg/960px-%D0%9A%D0%B0%D0%B1%D0%B0%D0%BD%D0%B1%D0%B0%D0%B9_%D0%B1%D0%B0%D1%82%D1%8B%D1%80_6.jpg",
+    "https://ts1.explicit.bing.net/th?id=OIP.GXmaT1Uv_AtRhgJMnIvUcgHaJ2&pid=15.1",
+    "https://anatili.kazgazeta.kz/wp-content/uploads/Tekei-batyr.jpg"
+];
+let index = 0;
+let slideInterval = null;
+
+function changePhoto() {
+    index = (index + 1) % photos.length;
+    photo.src = photos[index];
+}
+function toggleSlide() {
+    if (slideInterval) {
+        clearInterval(slideInterval);
+        slideInterval = null;
+        info.innerHTML = "<i>Фото ауысуы тоқтатылды.</i>";
+    } else {
+        slideInterval = setInterval(changePhoto, 3000);
+        info.innerHTML = "<i>Фото әр 3 секунд сайын ауысып отырады...</i>";
+    }
+}
+
+photo.onerror = function() {
+    photo.alt = "Сурет жүктелмеді — браузерде сурет сілтемесін тексеріңіз.";
+};
+</script>
+
+</body>
+</html>
